@@ -143,8 +143,10 @@ RUBY_PID=$!
 
 sleep 2
 
-# Chrome kiosk モード起動
-open -a "Google Chrome" --args --kiosk "http://localhost:$PORT/"
+# Chrome kiosk モード起動（既存プロセスをkillしてから起動）
+pkill -x "Google Chrome" 2>/dev/null
+sleep 1
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --kiosk "http://localhost:$PORT/" &
 
 echo "Server running on http://localhost:$PORT/ (PID: $RUBY_PID)"
 echo "Press Ctrl+C to stop"
